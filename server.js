@@ -5,6 +5,7 @@ const fetch=require('node-fetch');
 const FormData=require('form-data');
 const fs=require('fs');
 
+const APP_VERSION='3.1';
 const app=express();
 const PORT=3002;
 const MVSEP_KEY='8dAurmrXHTDBRfDrCLN6egaCRBuTRb';
@@ -17,7 +18,7 @@ app.use(express.json({limit:'100mb'}));
 const upload=multer({dest:'uploads/',limits:{fileSize:100*1024*1024}});
 if(!fs.existsSync('uploads')) fs.mkdirSync('uploads');
 
-app.get('/api/health',(req,res)=>res.json({status:'ok'}));
+app.get('/api/health',(req,res)=>res.json({status:'ok',version:APP_VERSION}));
 
 app.get('/api/existing/:filename',async(req,res)=>{
     try{

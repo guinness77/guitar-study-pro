@@ -309,6 +309,7 @@ e|12-15-17-19-17-15-12|"></textarea>
 
   <script src="js/persistence.js"></script>
   <script>
+    const APP_VERSION = '3.1';
     const API_URL = window.location.origin + '/gtrstudy';
     const state = {ctx:null,buffer:null,file:null,playing:false,time:0,startTime:0,duration:0,tempo:1,loop:false,loopStart:0,loopEnd:0,wave:[],metro:false,metroInt:null,bpm:120,beat:0,stems:{},stemBuffers:{},srcs:{},gains:{},stemsOK:false,lastTaskHash:null,vol:{mix:1,guitar:1,bass:1,drums:1,vocals:1,piano:1,other:1},loaded:false,api:false,master:1,tabSecs:[],regions:[],activeTab:'regions',songId:null,pitch:0};
     const $ = id => document.getElementById(id);
