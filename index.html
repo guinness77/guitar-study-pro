@@ -189,24 +189,15 @@
         <div class="control-card-header">
           <div class="control-card-title"><svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4"/></svg>Mixer</div>
           <div class="flex items-center gap-2">
-            <select id="stemModel" class="bg-[var(--bg-tertiary)] border border-[var(--border)] rounded px-2 py-1 text-xs">
-              <option value="bsroformer">🎸 Guitar/Bass/Drums/Vocals (6 stems)</option>
-              <option value="ensemble_all">🎼 All-In (7 stems)</option>
-              <option value="ensemble">🎤 Vocals/Bass/Drums/Other (5 stems)</option>
-              <option value="demucs">🥁 Vocals/Drums/Bass/Other (4 stems)</option>
-            </select>
-            <button id="loadStemsBtn" class="btn-secondary px-3 py-1 rounded text-xs">📥 Carregar Stems</button>
+            <select id="stemModel" class="bg-[var(--bg-tertiary)] border border-[var(--border)] rounded px-2 py-1 text-xs"><option value="htdemucs_ft">HTDemucs Fast</option><option value="htdemucs">HTDemucs Quality</option></select>
             <button id="separateBtn" class="btn-secondary px-3 py-1 rounded text-xs disabled:opacity-50" disabled><span id="separateBtnText">Separar</span><div id="separateSpinner" class="spinner hidden"></div></button>
           </div>
         </div>
         <div id="stemProgress" class="hidden mb-4"><div class="flex items-center justify-between mb-2"><span class="text-xs" id="stemProgressText">Processando...</span><span class="text-xs mono" id="stemProgressPercent">0%</span></div><div class="progress-bar"><div class="progress-bar-fill" id="stemProgressBar" style="width: 0%"></div></div></div>
         <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot ready"></div><span class="text-[var(--accent-primary)]">Mix</span></div><input type="range" id="volMix" class="stem-channel-slider" min="0" max="100" value="100"><span id="volMixDisplay" class="stem-channel-value">100%</span></div>
-        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-tertiary)]">Vocals</span></div><input type="range" id="volVocals" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volVocalsDisplay" class="stem-channel-value">100%</span></div>
-        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-secondary)]">Bass</span></div><input type="range" id="volBass" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volBassDisplay" class="stem-channel-value">100%</span></div>
-        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-primary)]">Drums</span></div><input type="range" id="volDrums" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volDrumsDisplay" class="stem-channel-value">100%</span></div>
-        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-tertiary)]">Guitar</span></div><input type="range" id="volGuitar" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volGuitarDisplay" class="stem-channel-value">100%</span></div>
-        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-secondary)]">Piano</span></div><input type="range" id="volPiano" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volPianoDisplay" class="stem-channel-value">100%</span></div>
-        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-muted)]">Other</span></div><input type="range" id="volOther" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volOtherDisplay" class="stem-channel-value">100%</span></div>
+        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-primary)]">Guitar</span></div><input type="range" id="volGuitar" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volGuitarDisplay" class="stem-channel-value">100%</span></div>
+        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-tertiary)]">Bass</span></div><input type="range" id="volBass" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volBassDisplay" class="stem-channel-value">100%</span></div>
+        <div class="stem-channel"><div class="stem-channel-label"><div class="stem-status-dot"></div><span class="text-[var(--accent-secondary)]">Drums</span></div><input type="range" id="volDrums" class="stem-channel-slider" min="0" max="100" value="100" disabled><span id="volDrumsDisplay" class="stem-channel-value">100%</span></div>
         <p id="stemStatus" class="text-xs text-center text-[var(--fg-muted)] mt-4">Inicie o backend para separar stems</p>
       </section>
 
@@ -253,39 +244,46 @@
         <div id="tablaturePanel" class="tab-panel">
           <div class="flex justify-between items-center mb-4">
             <div class="flex gap-2">
-              <button id="tabEditBtn" class="btn-secondary px-3 py-1.5 rounded text-xs">✏️ Editar Tab</button>
-              <button id="pasteTabBtn" class="btn-secondary px-3 py-1.5 rounded text-xs">📋 Colar</button>
+              <button id="tabEditBtn" class="btn-secondary px-3 py-1.5 rounded text-xs">Editar</button>
+              <button id="loadExampleBtn" class="btn-secondary px-3 py-1.5 rounded text-xs">Exemplo</button>
             </div>
-            <button id="clearTabBtn" class="btn-secondary px-3 py-1.5 rounded text-xs text-red-400">🗑️ Limpar</button>
+            <button id="clearTabBtn" class="btn-secondary px-3 py-1.5 rounded text-xs text-red-400 hover:text-red-300 hidden">Limpar</button>
           </div>
           <div id="tabEditMode" class="hidden mb-4">
-            <div class="mb-2 text-xs text-[var(--fg-muted)]">
-              Formato: <code class="bg-[var(--bg-tertiary)] px-1 rounded">### Nome do Riff</code> seguido de <code class="bg-[var(--bg-tertiary)] px-1 rounded">**Tempo**: 0:00 - 0:30</code> e o texto da tablatura
-            </div>
-            <textarea id="tabInput" class="w-full h-48 p-3 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] text-sm resize-y mono font-mono" placeholder="### Riff A - Intro
-**Tempo**: 0:00 - 0:32
-PM|--------------------------------|
-Bb|0-0-0-0-0-0-0-0|0-0-0-0-0-0-0-0|
+            <textarea id="tabInput" class="w-full h-64 p-4 rounded-xl bg-[var(--bg-secondary)] border border-[var(--border)] text-sm resize-y mono" placeholder="Cole sua tablatura no formato:
 
-### Riff B - Verso
-**Tempo**: 0:32 - 1:15
-Bb|5-7-8-7-5-3-5|
+### Riff A – Intro
+**Tempo real**: 0:00 – 0:32
+```text
+Bb|0-0-0-0...
+```
 
-### Solo
-**Tempo**: 2:30 - 3:00
-e|12-15-17-19-17-15-12|"></textarea>
-            <div class="flex justify-end gap-2 mt-3">
-              <button id="cancelTabBtn" class="btn-secondary px-4 py-2 rounded-lg text-sm">Cancelar</button>
-              <button id="parseTabBtn" class="btn-primary px-4 py-2 rounded-lg text-sm">✨ Processar Tab</button>
+### Riff B – Verso
+**Tempo real**: 0:32 – 1:15
+```text
+Bb|5-7-8-7...
+```"></textarea>
+            <div class="flex justify-between items-center mt-3">
+              <div id="parseError" class="text-xs text-red-400 hidden"></div>
+              <div class="flex gap-2">
+                <button id="cancelTabBtn" class="btn-secondary px-4 py-2 rounded-lg text-sm">Cancelar</button>
+                <button id="parseTabBtn" class="btn-primary px-4 py-2 rounded-lg text-sm">Processar</button>
+              </div>
             </div>
           </div>
           <div id="tabViewMode">
-            <div id="tabPlaceholder" class="flex flex-col items-center justify-center h-48 text-[var(--fg-muted)] text-sm">
-              <div class="text-4xl mb-3">🎸</div>
-              <p class="mb-2">Nenhuma tablatura ainda</p>
-              <button id="tabEditBtnEmpty" class="btn-primary px-4 py-2 rounded-lg text-sm">+ Adicionar Tab</button>
+            <div id="tabPlaceholder" class="flex flex-col items-center justify-center h-32 text-[var(--fg-muted)] text-sm">
+              <div class="text-4xl mb-2 opacity-50">🎸</div>
+              <p>Clique em Editar para adicionar tablatura</p>
+              <p class="text-xs mt-1">Cole no formato: ### Riff A, tempos, código</p>
             </div>
-            <div id="tabCardsContainer" class="hidden space-y-4"></div>
+            <div id="tabContent" class="hidden"></div>
+          </div>
+          <div id="tabInfo" class="hidden mt-4 p-3 bg-[var(--bg-tertiary)] rounded-lg border border-[var(--border)]">
+            <div class="flex items-center gap-4 text-xs">
+              <span class="text-[var(--accent-primary)]">📌 <span id="tabSectionCount">0</span> seções</span>
+              <span class="text-[var(--fg-secondary)]">⏱ <span id="tabTotalTime">0:00</span></span>
+            </div>
           </div>
         </div>
       </div>
@@ -309,17 +307,16 @@ e|12-15-17-19-17-15-12|"></textarea>
 
   <script src="js/persistence.js"></script>
   <script>
-    const APP_VERSION = '3.1';
     const API_URL = window.location.origin + '/gtrstudy';
-    const state = {ctx:null,buffer:null,file:null,playing:false,time:0,startTime:0,duration:0,tempo:1,loop:false,loopStart:0,loopEnd:0,wave:[],metro:false,metroInt:null,bpm:120,beat:0,stems:{},stemBuffers:{},srcs:{},gains:{},stemsOK:false,lastTaskHash:null,vol:{mix:1,guitar:1,bass:1,drums:1,vocals:1,piano:1,other:1},loaded:false,api:false,master:1,tabSecs:[],regions:[],activeTab:'regions',songId:null,pitch:0};
+    const state = {ctx:null,buffer:null,file:null,playing:false,time:0,startTime:0,duration:0,tempo:1,loop:false,loopStart:0,loopEnd:0,wave:[],metro:false,metroInt:null,bpm:120,beat:0,stems:{},srcs:{},gains:{},stemsOK:false,vol:{mix:1,guitar:1,bass:1,other:1},loaded:false,api:false,master:1,tabSecs:[],tabSections:[],activeTab:'regions',songId:null,pitch:0,activeTabSection:null};
     const $ = id => document.getElementById(id);
     console.log('[App] Iniciando... API_URL:', API_URL);
     async function init(){await persistence.init();bind();drawEmpty();disable(true);console.log('[App] Verificando API...');await checkAPI();await checkSession();}
     async function checkSession(){const hasSession=await persistence.hasSession();if(hasSession){const session=await persistence.loadSession();showSessionModal(session);}}
     function showSessionModal(session){$('sessionSongName').textContent=session.currentSong.name;$('sessionDate').textContent=new Date(session.lastUpdated).toLocaleString('pt-BR');$('sessionModal').classList.remove('hidden');}
-    async function restoreSession(){const session=await persistence.loadSession();if(session){if(session.playbackSettings){setTempo(session.playbackSettings.speed||1);setBpm(session.playbackSettings.bpm||120);setPitch(session.playbackSettings.pitch||0);if(session.playbackSettings.volume!==undefined){state.master=session.playbackSettings.volume;setVolume(state.master);}}if(session.regions){state.regions=session.regions;renderRegions();}if(session.tablature&&session.tablature.lines){state.tabSecs=session.tablature.lines;renderTablature();}if(session.currentSong&&session.currentSong.id){state.songId=session.currentSong.id;const cachedAudio=await persistence.getCachedAudio(state.songId,'original');if(cachedAudio&&cachedAudio.data){try{const c=getCtx();state.buffer=await c.decodeAudioData(cachedAudio.data.slice(0));state.duration=state.buffer.duration;state.file=new File([cachedAudio.data],session.currentSong.name||'audio.mp3');genWave(state.buffer);draw();disable(false);$('fileName').textContent=session.currentSong.name||'Audio restaurado';$('audioInfo').classList.remove('hidden');$('totalTime').textContent=fmt(state.duration);$('transportTotalTime').textContent=fmt(state.duration);$('dropOverlay').classList.add('hidden');updateSpeedDisplay();console.log('[Restore] Audio loaded');await loadCachedStems();}catch(e){console.error('[Restore] Error:',e);}}}}$('sessionModal').classList.add('hidden');}
+    async function restoreSession(){const session=await persistence.loadSession();if(session){if(session.playbackSettings){setTempo(session.playbackSettings.speed||1);setBpm(session.playbackSettings.bpm||120);setPitch(session.playbackSettings.pitch||0);}if(session.regions){state.regions=session.regions;renderRegions();}if(session.tablature){if(session.tablature.sections){state.tabSections=session.tablature.sections;renderTablature();}else if(session.tablature.lines){state.tabSecs=session.tablature.lines;renderTablature();}}$('sessionModal').classList.add('hidden');}
     async function startNewSession(){await persistence.clearSession();await persistence.clearAudioCache();$('sessionModal').classList.add('hidden');}
-    function saveState(){autoSave.update({currentSong:state.file?{id:state.songId,name:state.file.name,duration:state.duration,uploadDate:Date.now()}:null,playbackSettings:{speed:state.tempo,pitch:state.pitch,volume:state.master,isLooping:state.loop,bpm:state.bpm},regions:state.regions,tablature:{lines:state.tabSecs},playbackPosition:state.time});}
+    function saveState(){autoSave.update({currentSong:state.file?{id:state.songId,name:state.file.name,duration:state.duration,uploadDate:Date.now()}:null,playbackSettings:{speed:state.tempo,pitch:state.pitch,volume:state.master,isLooping:state.loop,bpm:state.bpm},regions:state.regions,tablature:{lines:state.tabSecs,sections:state.tabSections},playbackPosition:state.time});}
     async function checkAPI(){const url=API_URL+'/api/health';console.log('[API] Tentando conectar em:',url);try{const r=await fetch(url);console.log('[API] Status:',r.status);if(r.ok){state.api=true;$('apiStatus').textContent='API: Online';$('apiStatus').className='api-badge api-online';$('stemStatus').textContent='API conectada!';console.log('[API] Conectada com sucesso');}else{console.warn('[API] Resposta não OK:',r.status);}}catch(e){console.warn('[API] Erro ao conectar:',e.message,'- URL:',url);}}
     function disable(d){['playBtn','stopBtn','loopBtn','rewindBtn','forwardBtn','tempoSlider','separateBtn'].forEach(id=>{const el=$(id);if(el)el.disabled=d;});state.loaded=!d;}
     function getCtx(){if(!state.ctx)state.ctx=new(window.AudioContext||webkitAudioContext)();return state.ctx;}
@@ -328,12 +325,10 @@ e|12-15-17-19-17-15-12|"></textarea>
     function draw(){const cv=$('waveformCanvas');const ctx=cv.getContext('2d');const dpr=window.devicePixelRatio||1;const rect=cv.getBoundingClientRect();cv.width=rect.width*dpr;cv.height=rect.height*dpr;ctx.scale(dpr,dpr);const w=rect.width,h=rect.height,barW=w/state.wave.length;ctx.fillStyle='#16161f';ctx.fillRect(0,0,w,h);state.wave.forEach((v,i)=>{const bh=v*h*0.8,by=(h-bh)/2;const gradient=ctx.createLinearGradient(0,by,0,by+bh);gradient.addColorStop(0,'#ff6b35');gradient.addColorStop(0.5,'#ff8c5a');gradient.addColorStop(1,'#ff6b35');ctx.fillStyle=gradient;ctx.fillRect(i*barW,by,Math.max(1,barW-1),bh);});}
     function drawEmpty(){const cv=$('waveformCanvas');const ctx=cv.getContext('2d');const dpr=window.devicePixelRatio||1;const rect=cv.getBoundingClientRect();cv.width=rect.width*dpr;cv.height=rect.height*dpr;ctx.scale(dpr,dpr);ctx.fillStyle='#0f0f15';ctx.fillRect(0,0,rect.width,rect.height);ctx.strokeStyle='#2a2a38';ctx.lineWidth=1;for(let i=1;i<5;i++){ctx.beginPath();ctx.moveTo(0,(rect.height/5)*i);ctx.lineTo(rect.width,(rect.height/5)*i);ctx.stroke();}}
     function fmt(s){const m=Math.floor(s/60);const sec=Math.floor(s%60);return`${m.toString().padStart(2,'0')}:${sec.toString().padStart(2,'0')}`;}
-    function play(){if(!state.buffer||state.playing)return;const c=getCtx();if(c.state==='suspended')c.resume();const stemKeys=Object.keys(state.stemBuffers);console.log('[Play] stemsOK:',state.stemsOK,'stemBuffers:',stemKeys,'buffer:',state.buffer?'yes':'no');if(state.stemsOK&&stemKeys.length>0){console.log('[Play] Playing stems');playStems();}else{console.log('[Play] Playing mix');playMix();}state.playing=true;$('playIcon').classList.add('hidden');$('pauseIcon').classList.remove('hidden');tick();}
-    function playMix(){const c=getCtx();const src=c.createBufferSource();src.buffer=state.buffer;src.playbackRate.value=state.tempo;const gain=c.createGain();gain.gain.value=state.master*state.vol.mix;src.connect(gain);gain.connect(c.destination);src.start(0,state.time);state.startTime=c.currentTime-state.time;state.srcs.mix=src;state.gains.mix=gain;src.onended=()=>{if(state.playing&&!state.loop)stop();};return src;}
-    function playStems(){const c=getCtx();Object.keys(state.srcs).forEach(k=>{try{state.srcs[k]?.stop();}catch(e){}});state.srcs={};state.gains={};state.startTime=c.currentTime-state.time;Object.entries(state.stemBuffers).forEach(([name,buf])=>{const src=c.createBufferSource();src.buffer=buf;src.playbackRate.value=state.tempo;const gain=c.createGain();gain.gain.value=state.master*state.vol[name];src.connect(gain);gain.connect(c.destination);src.start(0,state.time);state.srcs[name]=src;state.gains[name]=gain;src.onended=()=>{if(state.playing&&!state.loop)stop();};});}
-    function pause(){if(!state.playing)return;state.time=getCtx().currentTime-state.startTime;Object.values(state.srcs).forEach(s=>{try{s?.stop();}catch(e){}});state.playing=false;$('playIcon').classList.remove('hidden');$('pauseIcon').classList.add('hidden');saveState();}
-    function stop(){Object.values(state.srcs).forEach(s=>{try{s?.stop();}catch(e){}});state.time=0;state.playing=false;$('playIcon').classList.remove('hidden');$('pauseIcon').classList.add('hidden');updatePlayhead();saveState();}
-    function tick(){if(!state.playing)return;const t=getCtx().currentTime-state.startTime;state.time=t;if(state.loop&&t>=state.loopEnd)seek(state.loopStart);updatePlayhead();$('currentTime').textContent=fmt(t);$('transportCurrentTime').textContent=fmt(t);if(state.activeTab==='tablature')renderTablature();if(t<state.duration)requestAnimationFrame(tick);else stop();}
+    function play(){if(!state.buffer||state.playing)return;const c=getCtx();const src=c.createBufferSource();src.buffer=state.buffer;src.playbackRate.value=state.tempo;const gain=c.createGain();gain.gain.value=state.master;src.connect(gain);gain.connect(c.destination);src.start(0,state.time);state.startTime=c.currentTime-state.time;state.srcs.mix=src;state.gains.mix=gain;src.onended=()=>{if(state.playing&&!state.loop)stop();};state.playing=true;$('playIcon').classList.add('hidden');$('pauseIcon').classList.remove('hidden');tick();}
+    function pause(){if(!state.playing)return;state.time=getCtx().currentTime-state.startTime;state.srcs.mix?.stop();state.playing=false;$('playIcon').classList.remove('hidden');$('pauseIcon').classList.add('hidden');saveState();}
+    function stop(){state.srcs.mix?.stop();state.time=0;state.playing=false;$('playIcon').classList.remove('hidden');$('pauseIcon').classList.add('hidden');updatePlayhead();saveState();}
+    function tick(){if(!state.playing)return;const t=getCtx().currentTime-state.startTime;state.time=t;if(state.loop&&t>=state.loopEnd)seek(state.loopStart);updatePlayhead();updateTabSync();$('currentTime').textContent=fmt(t);$('transportCurrentTime').textContent=fmt(t);if(t<state.duration)requestAnimationFrame(tick);else stop();}
     function seek(t){state.time=Math.max(0,Math.min(t,state.duration));if(state.playing){state.srcs.mix?.stop();play();}updatePlayhead();saveState();}
     function updatePlayhead(){const ph=$('playhead');const pct=state.duration>0?(state.time/state.duration)*100:0;ph.style.left=pct+'%';}
     function setTempo(t){state.tempo=Math.max(0.25,Math.min(1,t));if(state.srcs.mix)state.srcs.mix.playbackRate.value=state.tempo;updateSpeedDisplay();saveState();}
@@ -349,222 +344,26 @@ e|12-15-17-19-17-15-12|"></textarea>
     function setPitch(p){state.pitch=Math.max(-6,Math.min(6,p));const tunings={0:'E Standard','-1':'Eb Standard','-2':'D Standard','-3':'Drop C#','-5':'Drop B','-7':'Drop A'};$('pitchValue').textContent=state.pitch===0?'Original':(state.pitch>0?'+':'')+state.pitch+' semitones';$('pitchTuning').textContent=tunings[state.pitch.toString()]||'Custom';$('pitchSlider').value=state.pitch;saveState();}
     function setVolume(v){state.master=v;if(state.gains.mix)state.gains.mix.gain.value=v;$('volumeDisplay').textContent=Math.round(v*100)+'%';$('volumeSlider').value=v*100;saveState();}
     function toggleLoop(){state.loop=!state.loop;$('loopBtn').classList.toggle('active',state.loop);saveState();}
-    function renderRegions(){const hasRegions=state.regions.length>0;$('regionsEmpty').classList.toggle('hidden',hasRegions);$('regionsList').classList.toggle('hidden',!hasRegions);$('regionCount').textContent=state.regions.length;if(!hasRegions)return;const container=$('regionsContainer');container.innerHTML=state.regions.map((r,i)=>`<div class="region-item" data-index="${i}"><div class="region-info"><div class="region-name">${r.name}</div><div class="region-time">${fmt(r.start)} - ${fmt(r.end)}</div></div><div class="region-actions"><button class="region-action-btn play-region">▶</button><button class="region-action-btn delete">🗑</button></div></div>`).join('');}
+    function renderRegions(){const hasRegions=state.regions.length>0;$('regionsEmpty').classList.toggle('hidden',hasRegions);$('regionsList').classList.toggle('hidden',!hasRegions);$('regionCount').textContent=state.regions.length;if(!hasRegions)return;const container=$('regionsContainer');container.innerHTML=state.regions.map((r,i)=>`<div class="region-item" data-index="${i}"><div class="region-info"><div class="region-name">${r.name}</div><div class="region-time">${fmt(r.start)} - ${fmt(r.end)}</div></div><div class="region-actions"><button class="region-action-btn play-region" onclick="seek(${r.start})">▶</button><button class="region-action-btn delete" onclick="deleteRegion(${i})">🗑</button></div></div>`).join('');}
+function deleteRegion(index){state.regions.splice(index,1);renderRegions();saveState();}
     function addRegion(){const name=prompt('Nome da região:')||'Nova Região';const start=parseFloat(prompt('Início (s):','0'))||0;const end=parseFloat(prompt('Fim (s):',Math.min(start+10,state.duration).toString()))||start+10;state.regions.push({id:'region_'+Date.now(),name,start,end,color:'#ff6b35'});renderRegions();saveState();}
-    function switchTab(tab){state.activeTab=tab;$('tabRegions').classList.toggle('active',tab==='regions');$('tabTablature').classList.toggle('active',tab==='tablature');$('regionsPanel').classList.toggle('active',tab==='regions');$('tablaturePanel').classList.toggle('active',tab==='tablature');saveState();}
-    function parseTablature(text){
-      const sections=[];
-      const regex=/###\s*(.+?)\n\*\*Tempo[\s:]*([\d:]+)\s*[-–]\s*([\d:]+)\*\*\n([\s\S]*?)(?=###|$)/gi;
-      let match;
-      while((match=regex.exec(text))!==null){
-        const name=match[1].trim();
-        const start=timeToSeconds(match[2]);
-        const end=timeToSeconds(match[3]);
-        const rawTab=match[4].trim();
-        if(name&&!isNaN(start)&&rawTab){
-          sections.push({id:'tab_'+Date.now()+Math.random(),name,startTime:start,endTime:end,rawTab,description:''});
-        }
-      }
-      sections.sort((a,b)=>a.startTime-b.startTime);
-      console.log('[TabParser] Parsed',sections.length,'sections');
-      return sections;
-    }
-    function timeToSeconds(t){
-      if(!t)return 0;
-      const parts=t.split(':').map(Number);
-      if(parts.length===2)return parts[0]*60+parts[1];
-      if(parts.length===3)return parts[0]*3600+parts[1]*60+parts[2];
-      return parseFloat(t)||0;
-    }
-    function renderTablature(){
-      const container=$('tabCardsContainer');
-      const placeholder=$('tabPlaceholder');
-      if(state.tabSecs.length===0){
-        container.classList.add('hidden');
-        placeholder.classList.remove('hidden');
-        placeholder.innerHTML='<div class="text-4xl mb-3">🎸</div><p class="mb-2">Nenhuma tablatura ainda</p><button id="tabEditBtnEmpty" class="btn-primary px-4 py-2 rounded-lg text-sm">+ Adicionar Tab</button>';
-        $('tabEditBtnEmpty')&&$('tabEditBtnEmpty').addEventListener('click',()=>switchTabEdit(true));
-        return;
-      }
-      placeholder.classList.add('hidden');
-      container.classList.remove('hidden');
-      container.innerHTML=state.tabSecs.map((sec,i)=>{
-        const isActive=state.time>=sec.startTime&&state.time<sec.endTime;
-        return `<div class="tab-card ${isActive?'active':''}" data-id="${sec.id}">
-          <div class="tab-card-header">
-            <div class="tab-card-info">
-              <span class="tab-card-number">${i+1}</span>
-              <div>
-                <h4 class="tab-card-name">${escapeHtml(sec.name)}</h4>
-                <span class="tab-card-time">${fmt(sec.startTime)} - ${fmt(sec.endTime)}</span>
-              </div>
-            </div>
-            <button class="tab-card-play ${isActive&&state.playing?'playing':''}" data-start="${sec.startTime}">
-              ${isActive&&state.playing?'⏸️':'▶️'}
-            </button>
-          </div>
-          <pre class="tab-card-content">${escapeHtml(sec.rawTab)}</pre>
-          ${sec.description?'<p class="tab-card-desc">'+escapeHtml(sec.description)+'</p>':''}
-        </div>`;
-      }).join('');
-      container.querySelectorAll('.tab-card-play').forEach(btn=>{
-        btn.addEventListener('click',()=>{const start=parseFloat(btn.dataset.start);seek(start);play();});
-      });
-      const activeCard=container.querySelector('.tab-card.active');
-      activeCard&&activeCard.scrollIntoView({behavior:'smooth',block:'nearest'});
-    }
-    function escapeHtml(str){
-      const div=document.createElement('div');
-      div.textContent=str;
-      return div.innerHTML;
-    }
-    function switchTabEdit(show){
-      $('tabEditMode').classList.toggle('hidden',!show);
-      $('tabViewMode').classList.toggle('hidden',show);
-      if(show)$('tabInput').value=state.tabSecs.map(s=>`### ${s.name}\n**Tempo**: ${fmt(s.startTime)} - ${fmt(s.endTime)}\n${s.rawTab}`).join('\n\n');
-    }
-    async function loadExistingStems(){if(!state.api){alert('API offline!');return;}const hash=state.lastTaskHash||prompt('Digite o hash do task MVSEP:\n(ou deixe vazio para usar o último)');if(!hash)return;$('loadStemsBtn').disabled=true;$('loadStemsBtn').textContent='Carregando...';try{const res=await fetch(API_URL+'/api/existing/'+encodeURIComponent(hash));const data=await res.json();console.log('[Existing] Response:',data);if(data.status==='done'){await loadStemsFromResponse(data);}else{$('stemStatus').textContent='Task não encontrado ou ainda processando';}resetSepUI();}catch(e){console.error(e);alert('Erro: '+e.message);}$('loadStemsBtn').disabled=false;$('loadStemsBtn').textContent='📥 Carregar Stems';}
+    function switchTab(tab){state.activeTab=tab;$('tabRegions').classList.toggle('active',tab==='regions');$('tabTablature').classList.toggle('active',tab==='tablature');$('regionsPanel').classList.toggle('active',tab==='regions');$('tablaturePanel').classList.toggle('active',tab==='tablature');updateTabSync();saveState();}
+    function parseTimeString(timeStr){const match=timeStr.match(/(\d{1,2}):(\d{2})/);if(match)return parseInt(match[1])*60+parseInt(match[2]);return 0;}
+    function parseTablatureV2(text){const sections=[];const sectionRegex=/###\s*(.+?)(?=\n|$)/g;const parts=text.split(/(?=###\s*)/);parts.forEach((part,idx)=>{if(!part.trim()||!part.startsWith('###'))return;const lines=part.trim().split('\n');const headerMatch=lines[0].match(/###\s*(.+)/);if(!headerMatch)return;const name=headerMatch[1].trim();let startTime=0,endTime=0;let rawTab='';let description='';let measures='';lines.forEach(line=>{const timeMatch=line.match(/\*\*(?:\s*Tempo real\s*(?:aproximado)?|\s*Medidas)\s*\*\*:\s*(\d{1,2}:\d{2})\s*[-–]\s*(\d{1,2}:\d{2})/i);if(timeMatch){startTime=parseTimeString(timeMatch[1]);endTime=parseTimeString(timeMatch[2]);return;}const descMatch=line.match(/\*\*\s*Descr[^:]+:\s*(.+)/i);if(descMatch){description=descMatch[1].trim();return;}const measMatch=line.match(/\*\*\s*Medidas\s*\*\*:\s*(.+)/i);if(measMatch){measures=measMatch[1].trim();return;}});const codeBlockMatch=part.match(/```(?:text|tab)?\n([\s\S]*?)```/);if(codeBlockMatch){rawTab=codeBlockMatch[1].trim();}else if(lines.length>1){rawTab=lines.slice(1).filter(l=>l.trim()&&!l.startsWith('**')).join('\n');}if(rawTab||name){sections.push({id:'sec_'+Date.now()+'_'+idx,name,startTime,endTime,rawTab,description,measures,tuning:''});}});if(sections.length===0){const oldLines=text.trim().split('\n').filter(l=>l.trim());oldLines.forEach(line=>{const match=line.match(/\[(\d+):(\d+)\]\s*(.*)/);if(match){const m=parseInt(match[1]);const s=parseInt(match[2]);sections.push({id:'sec_'+Date.now()+Math.random(),name:match[3].trim().split(':')[0]||'Tab',startTime:m*60+s,endTime:m*60+s+30,rawTab:match[3].trim(),description:'',measures:'',tuning:''});}});}sections.sort((a,b)=>a.startTime-b.startTime);for(let i=0;i<sections.length-1;i++){if(sections[i].endTime===0)sections[i].endTime=sections[i+1].startTime;if(sections[i].endTime<=sections[i].startTime)sections[i].endTime=sections[i].startTime+30;}if(sections.length>0&&sections[sections.length-1].endTime===0)sections[sections.length-1].endTime=sections[sections.length-1].startTime+60;return sections;}
+    function renderTablature(){const hasSections=state.tabSections.length>0;$('tabPlaceholder').classList.toggle('hidden',hasSections);$('tabContent').classList.toggle('hidden',!hasSections);$('tabInfo').classList.toggle('hidden',!hasSections);$('clearTabBtn').classList.toggle('hidden',!hasSections);if(!hasSections)return;const totalDuration=state.tabSections.length>0?state.tabSections[state.tabSections.length-1].endTime:0;$('tabSectionCount').textContent=state.tabSections.length;$('tabTotalTime').textContent=fmt(totalDuration);$('tabContent').innerHTML=state.tabSections.map(sec=>`<div class="tab-section-card ${state.activeTabSection===sec.id?'active':''}" data-id="${sec.id}" id="tab-card-${sec.id}"><div class="tab-section-header"><div class="tab-section-title"><span class="tab-section-name">${sec.name}</span>${sec.measures?'<span class="tab-section-measures">Comp. '+sec.measures+'</span>':''}</div><div class="tab-section-time">${fmt(sec.startTime)} - ${fmt(sec.endTime)}</div></div>${sec.description?'<div class="tab-section-desc">'+sec.description+'</div>':''}<div class="tab-section-notation mono">${sec.rawTab}</div><button class="tab-section-play" onclick="seekAndPlay(${sec.startTime})">Play</button></div>`).join('');}
+    function updateTabSync(){if(state.activeTab!=='tablature'||state.tabSections.length===0)return;let activeId=null;state.tabSections.forEach(sec=>{const el=$(`tab-card-${sec.id}`);if(!el)return;const isActive=state.time>=sec.startTime&&state.time<sec.endTime;el.classList.toggle('active',isActive);if(isActive)activeId=sec.id;});if(activeId!==state.activeTabSection){state.activeTabSection=activeId;const activeCard=activeId?$(`tab-card-${activeId}`):null;if(activeCard)activeCard.scrollIntoView({behavior:'smooth',block:'nearest'});}}
+    function seekAndPlay(time){seek(time);if(!state.playing)play();}
+    function clearTablature(){if(!confirm('Limpar toda a tablatura?'))return;state.tabSections=[];state.activeTabSection=null;renderTablature();saveState();}
+    function parseTablature(text){console.log('[Tab] Parsing:', text.substring(0, 100));state.tabSections=parseTablatureV2(text);console.log('[Tab] Parsed sections:', state.tabSections.length);renderTablature();saveState();}
+    function loadExampleTab(){const example="### Intro\n**Tempo real**: 0:00 - 0:30\n```text\ne|0-0-0-0|\nB|1-1-1-1|\n```\n\n### Verso\n**Tempo real**: 0:30 - 1:00\n```text\ne|3-3-3-3|\nB|0-0-0-0|\n```";$('tabInput').value=example;}
+    function showParseError(msg){const errEl=$('parseError');errEl.textContent=msg;errEl.classList.remove('hidden');setTimeout(()=>errEl.classList.add('hidden'),3000);}
     async function separateStems(){if(!state.file){alert('Carregue um áudio primeiro!');return;}if(!state.api){alert('API offline!');return;}$('separateBtn').disabled=true;$('separateBtnText').textContent='Enviando...';$('separateSpinner').classList.remove('hidden');$('stemProgress').classList.remove('hidden');$('stemProgressText').textContent='Enviando arquivo...';try{const formData=new FormData();formData.append('audio',state.file);formData.append('model',$('stemModel').value);console.log('[API] Enviando arquivo...');const response=await fetch(API_URL+'/api/separate',{method:'POST',body:formData});const data=await response.json();console.log('[API] Resposta:',data);if(data.error){alert('Erro: '+data.error);resetSepUI();return;}$('stemProgressText').textContent='Processando stems...';pollStemStatus(data.task_id||data.success);}catch(e){console.error('[API] Erro:',e);alert('Erro: '+e.message);resetSepUI();}}
-    async function pollStemStatus(taskId){state.lastTaskHash=taskId;let attempts=0;const maxAttempts=120;const poll=async()=>{try{const res=await fetch(API_URL+'/api/status/'+taskId);const data=await res.json();console.log('[API] Status:',data);if(data.progress){$('stemProgressPercent').textContent=data.progress+'%';$('stemProgressBar').style.width=data.progress+'%';$('stemProgressText').textContent='Processando: '+data.message||'separando stems...';}if(data.status==='done'||data.status==='completed'){console.log('[API] Stems prontos:',data.audio_files);await loadStemsFromResponse(data);return;}if(data.status==='failed'){alert('Falhou: '+data.error);resetSepUI();return;}}catch(e){console.error(e);}attempts++;if(attempts<maxAttempts)setTimeout(poll,3000);else{alert('Tempo limite excedido');resetSepUI();}};poll();}
-    async function loadStemsFromResponse(data){$('stemProgressText').textContent='Baixando stems...';try{const audioFiles=data.audio_files||{};console.log('[Stems] Audio files:',audioFiles);const stemUrls=[];if(audioFiles.vocals)stemUrls.push({type:'vocals',url:audioFiles.vocals});if(audioFiles.guitar)stemUrls.push({type:'guitar',url:audioFiles.guitar});if(audioFiles.bass)stemUrls.push({type:'bass',url:audioFiles.bass});if(audioFiles.drums)stemUrls.push({type:'drums',url:audioFiles.drums});if(audioFiles.piano)stemUrls.push({type:'piano',url:audioFiles.piano});if(audioFiles.other||audioFiles.accompaniment||audioFiles.instrumental)stemUrls.push({type:'other',url:audioFiles.other||audioFiles.accompaniment||audioFiles.instrumental});console.log('[Stems] URLs:',stemUrls);for(let i=0;i<stemUrls.length;i++){const stem=stemUrls[i];$('stemProgressText').textContent='Baixando '+stem.type+'...';try{const dlUrl=API_URL+'/api/download?url='+encodeURIComponent(stem.url);const resp=await fetch(dlUrl);const blob=await resp.blob();const arrayBuffer=await blob.arrayBuffer();const c=getCtx();const decoded=await c.decodeAudioData(arrayBuffer);state.stemBuffers[stem.type]=decoded;console.log('[Stems] Loaded:',stem.type,'Duration:',decoded.duration);}catch(e){console.error('[Stems] Error:',stem.type,e);}}$('stemProgressPercent').textContent='100%';$('stemProgressBar').style.width='100%';console.log('[Stems] Buffers:',Object.keys(state.stemBuffers));completeStemSeparation(stemUrls.map(s=>s.type));}catch(e){console.error('[Stems] Error:',e);alert('Erro: '+e.message);completeStemSeparation([]);}}
-    function completeStemSeparation(loadedTypes){
-      const types=loadedTypes||[];
-      state.stemsOK=true;
-      console.log('[Complete] Setting stemsOK=true, types:',types,'buffers:',Object.keys(state.stemBuffers));
-      $('stemStatus').textContent='✅ Stems prontos! ('+types.length+')';
-      $('stemStatus').classList.add('text-green-400');
-      types.forEach(type=>{const el=$('vol'+type.charAt(0).toUpperCase()+type.slice(1));if(el)el.disabled=false;});
-      document.querySelectorAll('.stem-status-dot').forEach(dot=>dot.classList.add('ready'));
-      resetSepUI();
-      cacheStemsToStorage();
-      saveState();
-    }
-    async function cacheStemsToStorage(){
-      try{
-        for(const [type,buffer] of Object.entries(state.stemBuffers)){
-          const ctx=getCtx();
-          const offlineCtx=new OfflineAudioContext(buffer.numberOfChannels,buffer.length,buffer.sampleRate);
-          const src=offlineCtx.createBufferSource();
-          src.buffer=buffer;
-          src.connect(offlineCtx.destination);
-          const renderedBuffer=await offlineCtx.startRendering();
-          const wav=audioBufferToWav(renderedBuffer);
-          await persistence.cacheAudio(state.songId,'stem_'+type,wav);
-          console.log('[Cache] Saved stem:',type);
-        }
-        console.log('[Cache] All stems saved');
-      }catch(e){console.error('[Cache] Error:',e);}
-    }
-    function audioBufferToWav(buffer){
-      const numChannels=buffer.numberOfChannels;
-      const sampleRate=buffer.sampleRate;
-      const format=1;
-      const bitDepth=16;
-      const bytesPerSample=bitDepth/8;
-      const blockAlign=numChannels*bytesPerSample;
-      const dataLength=buffer.length*blockAlign;
-      const bufferLength=44+dataLength;
-      const arrayBuffer=new ArrayBuffer(bufferLength);
-      const view=new DataView(arrayBuffer);
-      writeString(view,0,'RIFF');
-      view.setUint32(4,bufferLength-8,true);
-      writeString(view,8,'WAVE');
-      writeString(view,12,'fmt ');
-      view.setUint32(16,16,true);
-      view.setUint16(20,format,true);
-      view.setUint16(22,numChannels,true);
-      view.setUint32(24,sampleRate,true);
-      view.setUint32(28,sampleRate*blockAlign,true);
-      view.setUint16(32,blockAlign,true);
-      view.setUint16(34,bitDepth,true);
-      writeString(view,36,'data');
-      view.setUint32(40,dataLength,true);
-      const channels=[];
-      for(let i=0;i<numChannels;i++)channels.push(buffer.getChannelData(i));
-      let offset=44;
-      for(let i=0;i<buffer.length;i++){
-        for(let ch=0;ch<numChannels;ch++){
-          const s=Math.max(-1,Math.min(1,channels[ch][i]));
-          view.setInt16(offset,s<0?s*0x8000:s*0x7FFF,true);
-          offset+=2;
-        }
-      }
-      return arrayBuffer;
-    }
-    function writeString(view,offset,str){
-      for(let i=0;i<str.length;i++)view.setUint8(offset+i,str.charCodeAt(i));
-    }
-    async function loadCachedStems(){
-      if(!state.songId)return;
-      console.log('[Restore] Loading cached stems for:',state.songId);
-      const types=['vocals','guitar','bass','drums','piano','other'];
-      const ctx=getCtx();
-      for(const type of types){
-        try{
-          const cached=await persistence.getCachedAudio(state.songId,'stem_'+type);
-          if(cached&&cached.data){
-            const buffer=await ctx.decodeAudioData(cached.data.slice(0));
-            state.stemBuffers[type]=buffer;
-            console.log('[Restore] Loaded stem:',type);
-          }
-        }catch(e){console.log('[Restore] No cached stem:',type);}
-      }
-      const loadedTypes=Object.keys(state.stemBuffers);
-      if(loadedTypes.length>0){
-        state.stemsOK=true;
-        loadedTypes.forEach(type=>{
-          const el=$('vol'+type.charAt(0).toUpperCase()+type.slice(1));
-          if(el)el.disabled=false;
-        });
-        document.querySelectorAll('.stem-status-dot').forEach(dot=>dot.classList.add('ready'));
-        $('stemStatus').textContent='✅ '+loadedTypes.length+' stems carregados do cache';
-        $('stemStatus').classList.add('text-green-400');
-        console.log('[Restore] Stems restored:',loadedTypes);
-      }
-    }
+    async function pollStemStatus(taskId){let attempts=0;const maxAttempts=120;const poll=async()=>{try{const res=await fetch(API_URL+'/api/status/'+taskId);const data=await res.json();console.log('[API] Status:',data);if(data.progress){$('stemProgressPercent').textContent=data.progress+'%';$('stemProgressBar').style.width=data.progress+'%';$('stemProgressText').textContent='Processando: '+data.message||'separando stems...';}if(data.status==='done'||data.status==='completed'){console.log('[API] Stems prontos:',data.audio_files);await loadStemsFromResponse(data);return;}if(data.status==='failed'){alert('Falhou: '+data.error);resetSepUI();return;}}catch(e){console.error(e);}attempts++;if(attempts<maxAttempts)setTimeout(poll,3000);else{alert('Tempo limite excedido');resetSepUI();}};poll();}
+    async function loadStemsFromResponse(data){$('stemProgressText').textContent='Baixando stems...';try{const audioFiles=data.audio_files||{};const stemUrls=[];if(audioFiles.guitar)stemUrls.push({type:'guitar',url:audioFiles.guitar});if(audioFiles.bass)stemUrls.push({type:'bass',url:audioFiles.bass});if(audioFiles.drums)stemUrls.push({type:'other',url:audioFiles.drums});console.log('[API] Baixando stems:',stemUrls);for(let i=0;i<stemUrls.length;i++){const stem=stemUrls[i];$('stemProgressText').textContent='Baixando '+stem.type+'... ('+(i+1)+'/'+stemUrls.length+')';const resp=await fetch(stem.url);const blob=await resp.blob();const arrayBuffer=await blob.arrayBuffer();state.stems[stem.type]=arrayBuffer;await persistence.cacheAudio(state.songId,stem.type,arrayBuffer);console.log('[API] Stem carregado:',stem.type);}$('stemProgressPercent').textContent='100%';$('stemProgressBar').style.width='100%';completeStemSeparation();}catch(e){console.error('[API] Erro ao carregar stems:',e);alert('Stems processados mas erro ao baixar: '+e.message);completeStemSeparation();}}
+    function completeStemSeparation(){state.stemsOK=true;$('stemStatus').textContent='✅ Stems prontos!';$('stemStatus').classList.add('text-green-400');document.querySelectorAll('.stem-status-dot').forEach(dot=>dot.classList.add('ready'));$('volGuitar').disabled=false;$('volBass').disabled=false;$('volDrums').disabled=false;resetSepUI();saveState();}
     function resetSepUI(){$('separateBtn').disabled=false;$('separateBtnText').textContent='Separar';$('separateSpinner').classList.add('hidden');}
-    function setStemVolume(stem,vol){state.vol[stem]=vol;const display=$('vol'+stem.charAt(0).toUpperCase()+stem.slice(1)+'Display');if(display)display.textContent=Math.round(vol*100)+'%';if(state.gains[stem])state.gains[stem].gain.value=state.master*vol;saveState();}
-    function bind(){
-      const on=(id,ev,fn)=>{const el=$(id);if(el)el.addEventListener(ev,fn);};
-      on('uploadBtn','click',()=>$('audioInput').click());
-      on('audioInput','change',e=>{if(e.target.files[0])load(e.target.files[0]);});
-      const dz=$('dropZone');
-      dz&&dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragover');});
-      dz&&dz.addEventListener('dragleave',()=>dz.classList.remove('dragover'));
-      dz&&dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragover');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);});
-      on('playBtn','click',()=>state.playing?pause():play());
-      on('stopBtn','click',stop);
-      on('rewindBtn','click',()=>seek(state.time-10));
-      on('forwardBtn','click',()=>seek(state.time+10));
-      on('loopBtn','click',toggleLoop);
-      on('volumeSlider','input',e=>setVolume(e.target.value/100));
-      on('tempoSlider','input',e=>setTempo(e.target.value/100));
-      document.querySelectorAll('[data-speed]').forEach(btn=>{btn.addEventListener('click',()=>setTempo(btn.dataset.speed/100));});
-      on('metronomeToggle','click',toggleMetronome);
-      on('bpmSlider','input',e=>setBpm(parseInt(e.target.value)));
-      document.querySelectorAll('[data-bpm]').forEach(btn=>{btn.addEventListener('click',()=>setBpm(parseInt(btn.dataset.bpm)));});
-      on('tapTempoBtn','click',tapTempo);
-      on('pitchSlider','input',e=>setPitch(parseInt(e.target.value)));
-      on('tuningDropdown','change',e=>{if(e.target.value!=='custom')setPitch(parseInt(e.target.value));});
-      on('tabRegions','click',()=>switchTab('regions'));
-      on('tabTablature','click',()=>switchTab('tablature'));
-      on('createRegionBtn','click',addRegion);
-      on('addRegionBtn','click',addRegion);
-      on('tabEditBtn','click',()=>switchTabEdit(true));
-      on('parseTabBtn','click',()=>{state.tabSecs=parseTablature($('tabInput').value);renderTablature();switchTabEdit(false);saveState();});
-      on('cancelTabBtn','click',()=>switchTabEdit(false));
-      on('restoreSessionBtn','click',restoreSession);
-      on('newSessionBtn','click',startNewSession);
-      on('hideInstructions','click',()=>$('apiInstructions').classList.add('hidden'));
-      on('waveformCanvas','click',e=>{const rect=e.target.getBoundingClientRect();seek((e.clientX-rect.left)/rect.width*state.duration);});
-      window.addEventListener('resize',()=>{if(state.buffer)draw();else drawEmpty();});
-      window.addEventListener('beforeunload',()=>{autoSave.forceSave();});
-      on('separateBtn','click',separateStems);
-      on('loadStemsBtn','click',loadExistingStems);
-      on('pasteTabBtn','click',async()=>{try{const text=await navigator.clipboard.readText();$('tabInput').value=text;switchTabEdit(true);}catch(e){alert('Não foi possível colar do clipboard');}});
-      on('clearTabBtn','click',()=>{if(confirm('Limpar tablatura?')){state.tabSecs=[];renderTablature();saveState();}});
-      ['Mix','Vocals','Bass','Drums','Guitar','Piano','Other'].forEach(name=>{const id='vol'+name;const el=$(id);if(el)el.addEventListener('input',e=>setStemVolume(name.toLowerCase(),e.target.value/100));});
-    }
+    function setStemVolume(stem,vol){state.vol[stem]=vol;const display=$('vol'+stem.charAt(0).toUpperCase()+stem.slice(1)+'Display');if(display)display.textContent=Math.round(vol*100)+'%';if(state.gains[stem])state.gains[stem].gain.value=vol;saveState();}
+    function bind(){$('uploadBtn').addEventListener('click',()=>$('audioInput').click());$('audioInput').addEventListener('change',e=>{if(e.target.files[0])load(e.target.files[0]);});const dz=$('dropZone');dz.addEventListener('dragover',e=>{e.preventDefault();dz.classList.add('dragover');});dz.addEventListener('dragleave',()=>dz.classList.remove('dragover'));dz.addEventListener('drop',e=>{e.preventDefault();dz.classList.remove('dragover');if(e.dataTransfer.files[0])load(e.dataTransfer.files[0]);});$('playBtn').addEventListener('click',()=>state.playing?pause():play());$('stopBtn').addEventListener('click',stop);$('rewindBtn').addEventListener('click',()=>seek(state.time-10));$('forwardBtn').addEventListener('click',()=>seek(state.time+10));$('loopBtn').addEventListener('click',toggleLoop);$('volumeSlider').addEventListener('input',e=>setVolume(e.target.value/100));$('tempoSlider').addEventListener('input',e=>setTempo(e.target.value/100));document.querySelectorAll('[data-speed]').forEach(btn=>{btn.addEventListener('click',()=>setTempo(btn.dataset.speed/100));});$('metronomeToggle').addEventListener('click',toggleMetronome);$('bpmSlider').addEventListener('input',e=>setBpm(parseInt(e.target.value)));document.querySelectorAll('[data-bpm]').forEach(btn=>{btn.addEventListener('click',()=>setBpm(parseInt(btn.dataset.bpm)));});$('tapTempoBtn').addEventListener('click',tapTempo);$('pitchSlider').addEventListener('input',e=>setPitch(parseInt(e.target.value)));$('tuningDropdown').addEventListener('change',e=>{if(e.target.value!=='custom')setPitch(parseInt(e.target.value));});$('tabRegions').addEventListener('click',()=>switchTab('regions'));$('tabTablature').addEventListener('click',()=>switchTab('tablature'));$('createRegionBtn').addEventListener('click',addRegion);$('addRegionBtn').addEventListener('click',addRegion);$('tabEditBtn').addEventListener('click',()=>{$('tabEditMode').classList.toggle('hidden');$('tabViewMode').classList.toggle('hidden');if(!$('tabEditMode').classList.contains('hidden'))$('tabInput').value=$('tabInput').placeholder;});$('loadExampleBtn').addEventListener('click',()=>{loadExampleTab();$('tabEditMode').classList.remove('hidden');$('tabViewMode').classList.add('hidden');});$('cancelTabBtn').addEventListener('click',()=>{$('tabEditMode').classList.add('hidden');$('tabViewMode').classList.remove('hidden');});$('parseTabBtn').addEventListener('click',()=>{const text=$('tabInput').value.trim();if(!text){showParseError('Cole uma tablatura primeiro');return;}try{parseTablature(text);$('tabEditMode').classList.add('hidden');$('tabViewMode').classList.remove('hidden');}catch(e){showParseError('Erro ao processar: '+e.message);}});$('clearTabBtn').addEventListener('click',clearTablature);$('restoreSessionBtn').addEventListener('click',restoreSession);$('newSessionBtn').addEventListener('click',startNewSession);$('hideInstructions').addEventListener('click',()=>{$('apiInstructions').classList.add('hidden');});$('waveformCanvas').addEventListener('click',e=>{const rect=e.target.getBoundingClientRect();seek((e.clientX-rect.left)/rect.width*state.duration);});window.addEventListener('resize',()=>{if(state.buffer)draw();else drawEmpty();});window.addEventListener('beforeunload',()=>{autoSave.forceSave();});$('separateBtn').addEventListener('click',separateStems);['Mix','Guitar','Bass','Drums'].forEach(name=>{const id='vol'+name;const stem=name.toLowerCase()==='mix'?'mix':name.toLowerCase()==='drums'?'other':name.toLowerCase();$(id)&&$(id).addEventListener('input',e=>setStemVolume(stem,e.target.value/100));});}
     init();
   </script>
 </body>

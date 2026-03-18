@@ -555,7 +555,99 @@
   color: #ef4444;
 }
 
-/* === TABLATURE === */
+/* === TABLATURE V2 - CARD SYSTEM === */
+.tab-section-card {
+  background: var(--bg-tertiary);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.tab-section-card.active {
+  border-color: var(--accent-primary);
+  box-shadow: 0 0 20px rgba(255, 107, 53, 0.15);
+}
+
+.tab-section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-section-title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.tab-section-name {
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--fg-primary);
+}
+
+.tab-section-measures {
+  font-size: 0.75rem;
+  color: var(--accent-tertiary);
+  font-weight: 500;
+}
+
+.tab-section-time {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.875rem;
+  color: var(--accent-secondary);
+  background: rgba(0, 212, 170, 0.1);
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+}
+
+.tab-section-desc {
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  color: var(--fg-secondary);
+  font-style: italic;
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-section-notation {
+  padding: 1rem;
+  background: var(--bg-primary);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: pre;
+  overflow-x: auto;
+  color: var(--fg-primary);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab-section-play {
+  display: block;
+  width: 100%;
+  padding: 0.75rem;
+  background: linear-gradient(135deg, var(--accent-primary), #e55a28);
+  border: none;
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab-section-play:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+}
+
+.tab-section-play:active {
+  transform: translateY(0);
+}
+
+/* === LEGACY TABLATURE STYLES === */
 .tablature-content {
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.8125rem;

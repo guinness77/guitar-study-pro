@@ -5,9 +5,9 @@ const fetch=require('node-fetch');
 const FormData=require('form-data');
 const fs=require('fs');
 
-const APP_VERSION='3.1';
+const APP_VERSION='3.2';
 const app=express();
-const PORT=3002;
+const PORT=3012;
 const MVSEP_KEY='8dAurmrXHTDBRfDrCLN6egaCRBuTRb';
 const MVSEP_URL='https://mvsep.com/api';
 
